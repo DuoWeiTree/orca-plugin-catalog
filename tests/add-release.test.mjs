@@ -76,6 +76,16 @@ test('第一次加、再加新版：新的在最前，旧条目一字不变；�
   assert.equal(again.code, 0, again.err); assert.match(again.out, /没有改动/); assert.equal(s.text(), was)
   await s.refused('NOT_NEWER', '放进目录', 'hello', (s.commit('0.9.0'), s.git('tag', 'v0.9.0'), 'v0.9.0'))
 })
+test('登记更高的版本：插件的简介跟着更新；补登旧版被拒绝，简介不变', async () => {
+  const s = setup()
+  s.commit('0.1.0', { description: '第一版的简介' }); s.git('tag', 'v0.1.0'); assert.equal((await s.add(NAME, 'v0.1.0')).code, 0)
+  s.commit('0.3.0', { description: '新的简介' }); s.git('tag', 'v0.3.0')
+  const r = await s.add('hello', 'v0.3.0')
+  assert.equal(r.code, 0, r.err); assert.equal(s.read().plugins[0].description, '新的简介')
+  s.commit('0.2.0', { description: '旧版的简介' }); s.git('tag', 'v0.2.0')
+  await s.refused('NOT_NEWER', '放进目录', 'hello', 'v0.2.0')
+  assert.equal(s.read().plugins[0].description, '新的简介')
+})
 test('列出过的标签被移动：加它、加别的版本都报错', async () => {
   const s = setup()
   s.commit('0.1.0'); s.git('tag', 'v0.1.0'); assert.equal((await s.add(NAME, 'v0.1.0')).code, 0)

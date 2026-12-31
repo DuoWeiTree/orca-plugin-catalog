@@ -164,8 +164,10 @@ async function main() {
         return false
       }
       if (last && !newer(version, last.version)) throw new Refused('NOT_NEWER', `${id} 最新是 ${last.version}，${version} 不比它新。Orca 只装排在最前面的，放上去会让新装的人装到旧版`)
-      if (plugin) plugin.releases.unshift(release)
-      else catalog.plugins.push({ id, source: { kind: 'git', url, ref: 'main' }, ...(manifest.description && { description: manifest.description }), releases: [release] })
+      if (plugin) {
+        plugin.releases.unshift(release)
+        if (manifest.description) plugin.description = manifest.description // 列表页显示的是这一项；走到这里的一定是最高版本
+      } else catalog.plugins.push({ id, source: { kind: 'git', url, ref: 'main' }, ...(manifest.description && { description: manifest.description }), releases: [release] })
       return true
     })
     if (!added) return console.log(`${id} ${version} 已经在目录里，内容一致，没有改动｜共 ${Date.now() - began} 毫秒`)

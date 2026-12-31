@@ -11,7 +11,7 @@
         "url": "https://github.com/DuoWeiTree/shared-space-orca-plugin.git",
         "ref": "main"
       },
-      "description": "在 Orca 里浏览共享空间的文件。支持 RustFS、Amazon S3、Cloudflare R2 等兼容 S3 的存储。",
+      "description": "在 Orca 里浏览、上传、下载团队共用的文件，支持 RustFS、Amazon S3、Cloudflare R2 等兼容 S3 的存储。Browse, upload and download your team's files in Orca, on S3-compatible storage such as RustFS, Amazon S3 and Cloudflare R2.",
       "releases": [
         {
           "version": "0.2.3",
@@ -79,7 +79,7 @@
               }
             ]
           },
-          "changelog": "面板上可以自己安装或移除 AI 技能，默认不装；从面板复制的路径，AI 能直接用。"
+          "changelog": "AI 技能改成自己点「安装」才装，升级后请在连接设置里点一次「安装」；从面板复制的路径，AI 能直接用。"
         },
         {
           "version": "0.2.2",
@@ -111,7 +111,7 @@
         "url": "https://github.com/DuoWeiTree/dingtalk-orca-plugin.git",
         "ref": "main"
       },
-      "description": "把钉钉机器人收到的消息交给 Orca bot，再把回答发回钉钉。",
+      "description": "让本机的 Orca bot 接上钉钉：机器人代答，个人事件提醒。非官方社区插件，与钉钉无隶属关系、未获其认可。 / Connects your Orca bots to DingTalk: robot replies and personal event alerts. Unofficial community plugin, not affiliated with or endorsed by DingTalk.",
       "releases": [
         {
           "version": "0.5.0",
@@ -256,7 +256,7 @@
         "url": "https://github.com/DuoWeiTree/mail-orca-plugin.git",
         "ref": "main"
       },
-      "description": "在 Orca 里收信、看信、回信。会连接你填的邮箱服务器（IMAP 和 SMTP）；AI 只能看信和写草稿，发信要你自己点。",
+      "description": "在 Orca 里收信、看信、回信。会连接你填的邮箱服务器（IMAP 和 SMTP）；AI 只能看信和写草稿，发信要你自己点。 Receive, read and answer email in Orca. It connects to the mail servers you enter (IMAP and SMTP); AI can only read mail and write drafts, and you press Send yourself.",
       "releases": [
         {
           "version": "0.1.4",
