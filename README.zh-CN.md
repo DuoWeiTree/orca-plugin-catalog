@@ -6,9 +6,9 @@ DuoWeiTree 自己的 [Orca](https://github.com/stablyai/orca) 插件目录。从
 
 | | 插件 | id | 源码 |
 |---|---|---|---|
-| <!-- icon: duoweitree.shared-space --> | 共享空间 | `duoweitree.shared-space` | [shared-space-orca-plugin](https://github.com/DuoWeiTree/shared-space-orca-plugin) |
-| <!-- icon: duoweitree.dingtalk --> | 钉钉 | `duoweitree.dingtalk` | [dingtalk-orca-plugin](https://github.com/DuoWeiTree/dingtalk-orca-plugin) |
-| <!-- icon: duoweitree.mail --> | 邮件 | `duoweitree.mail` | [mail-orca-plugin](https://github.com/DuoWeiTree/mail-orca-plugin) |
+| <img src="assets/duoweitree.shared-space/011160c6a0a8fb2f.webp" width="40" alt=""> | 共享空间 | `duoweitree.shared-space` | [shared-space-orca-plugin](https://github.com/DuoWeiTree/shared-space-orca-plugin) |
+| <img src="assets/duoweitree.dingtalk/802b1680d91dab12.webp" width="40" alt=""> | 钉钉（非官方） | `duoweitree.dingtalk` | [dingtalk-orca-plugin](https://github.com/DuoWeiTree/dingtalk-orca-plugin) |
+| <img src="assets/duoweitree.mail/7f28a56864d8f9e0.webp" width="40" alt=""> | 邮件 | `duoweitree.mail` | [mail-orca-plugin](https://github.com/DuoWeiTree/mail-orca-plugin) |
 
 ## 安装
 
