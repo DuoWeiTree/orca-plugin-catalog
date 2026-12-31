@@ -18,6 +18,14 @@ orca plugin install duoweitree.shared-space
 
 第一次会停下来，列出要批准什么，并给出带 `--approve` 的完整命令；看过没问题再照着跑一遍。
 
+原来按 GitHub 地址装的，直接这样装就能换过来，设置和密钥都在。但目录里的版本要比已装的高：版本一样时命令也显示成功，来源却没换，以后不会自动更新。用 `orca plugin list --json` 看，`source.kind` 是 `marketplace` 才算换好了。
+
+## 新版本什么时候装上
+
+- Orca 启动约 1 分钟后检查一次，之后每 6 小时一次。
+- 每台电脑从自己第一次看到新版算起，满 12 小时后，下一次检查时装上。想马上装：`orca plugin update --all`。
+- 新版多要了权限，就停在旧版，等人批准。
+
 ## 加一个新版本
 
 插件仓库先推好标签，标签 `vX.Y.Z` 要和 `orca-plugin.json` 里的 `version` 一样。然后在这里跑：
