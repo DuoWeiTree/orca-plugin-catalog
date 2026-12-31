@@ -115,6 +115,32 @@
       "description": "在 Orca 里收信、看信、回信。会连接你填的邮箱服务器（IMAP 和 SMTP）；AI 只能看信和写草稿，发信要你自己点。",
       "releases": [
         {
+          "version": "0.1.3",
+          "commit": "2fe29c7ece70a3d00bb1c0d224366665370b698f",
+          "contentHash": "2f50bd03b2974e90a7835a99e643eed76a55bb10b5f1e83b75320400d201ddf1",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.291",
+          "name": "邮件",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "邮件"
+            },
+            {
+              "kind": "commands",
+              "name": "邮件：打开面板"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "status"
+            }
+          ],
+          "capabilities": [
+            "secrets:own"
+          ],
+          "changelog": "下载变小，网慢的电脑也装得上；功能不变"
+        },
+        {
           "version": "0.1.2",
           "commit": "c04bb6a57c0f058691250697eb30d16491d53901",
           "contentHash": "dcf3a360982962469a85eb86548c15a5c81a3bd548c5e217e31d4372e16f5082",
