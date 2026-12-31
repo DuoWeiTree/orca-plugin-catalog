@@ -1,54 +1,71 @@
-# Orca 插件目录
+# DuoWeiTree Plugin Catalog for Orca
 
-DuoWeiTree 自己的 [Orca](https://github.com/stablyai/orca) 插件目录。从这里装的插件，出了新版 Orca 会自己更新。
+English | [简体中文](README.zh-CN.md)
 
-*A plugin catalog for Orca: plugins installed from it update by themselves.*
+DuoWeiTree's own plugin catalog for [Orca](https://github.com/stablyai/orca). Plugins installed from it update by themselves when a new version is listed.
 
-| 插件 | id | 源码 |
-|---|---|---|
-| 共享空间 | `duoweitree.shared-space` | [shared-space-orca-plugin](https://github.com/DuoWeiTree/shared-space-orca-plugin) |
-| 钉钉 | `duoweitree.dingtalk` | [dingtalk-orca-plugin](https://github.com/DuoWeiTree/dingtalk-orca-plugin) |
-| 邮件 | `duoweitree.mail` | [mail-orca-plugin](https://github.com/DuoWeiTree/mail-orca-plugin) |
+| | Plugin | id | Source |
+|---|---|---|---|
+| <!-- icon: duoweitree.shared-space --> | Shared Space (共享空间) | `duoweitree.shared-space` | [shared-space-orca-plugin](https://github.com/DuoWeiTree/shared-space-orca-plugin) |
+| <!-- icon: duoweitree.dingtalk --> | DingTalk (钉钉) | `duoweitree.dingtalk` | [dingtalk-orca-plugin](https://github.com/DuoWeiTree/dingtalk-orca-plugin) |
+| <!-- icon: duoweitree.mail --> | Mail (邮件) | `duoweitree.mail` | [mail-orca-plugin](https://github.com/DuoWeiTree/mail-orca-plugin) |
 
-## 使用
+## Install
 
 ```sh
-orca plugin catalog add DuoWeiTree/orca-plugin-catalog   # Linux 上命令叫 orca-ide
+orca plugin catalog add DuoWeiTree/orca-plugin-catalog   # the command is orca-ide on Linux
 orca plugin install duoweitree.shared-space
 ```
 
-第一次会停下来，列出要批准什么，并给出带 `--approve` 的完整命令；看过没问题再照着跑一遍。
+The first run of each command stops, lists what you are approving, and prints the full command with `--approve`. Read the list, then run that command.
 
-原来按 GitHub 地址装的，直接这样装就能换过来，设置和密钥都在。但目录里的版本要比已装的高：版本一样时命令也显示成功，来源却没换，以后不会自动更新。用 `orca plugin list --json` 看，`source.kind` 是 `marketplace` 才算换好了。
+If you installed a plugin from its GitHub address, run the same install command to switch to the catalog. Your settings and secrets stay. The catalog must list a higher version than the one you have: with the same version the command also reports success, but the source does not change and the plugin will not update by itself. Check with `orca plugin list --json`; the switch worked if `source.kind` is `marketplace`.
 
-## 新版本什么时候装上
+## When updates arrive
 
-- Orca 启动约 1 分钟后检查一次，之后每 6 小时一次。
-- 每台电脑从自己第一次看到新版算起，满 12 小时后，下一次检查时装上。想马上装：`orca plugin update --all`。
-- 新版多要了权限，就停在旧版，等人批准。
+- Orca checks about one minute after it starts, then every 6 hours.
+- Each computer installs a new version at the first check that comes 12 hours or more after it first saw that version. To install right away, run `orca plugin update --all`.
+- If a new version asks for more permissions, Orca keeps the old one until someone approves the new one.
 
-## 加一个新版本
+## Requirements
 
-插件仓库先推好标签，标签 `vX.Y.Z` 要和 `orca-plugin.json` 里的 `version` 一样。然后在这里跑：
+Shared Space and Mail need Orca 1.4.291 or later. DingTalk needs 1.4.323 or later.
+
+This catalog has only `orca-catalog.json`. The older `orca-marketplace.json` format is for Orca before 1.4.245, which cannot run these plugins anyway.
+
+## Add a new version
+
+Push the tag to the plugin repository first. The tag `vX.Y.Z` must match `version` in `orca-plugin.json`. Then run this here:
 
 ```sh
-node scripts/add-release.mjs shared-space v0.2.3 --changelog '修了什么'
+node scripts/add-release.mjs shared-space v0.2.3 --changelog 'What changed'
 node --test
 ```
 
-看一眼 `git diff`，提交，推到 `main`。`--changelog` 可以不写。
+Look over `git status` and `git diff`, commit `orca-catalog.json` together with any new files in `assets/`, and push to `main`. `--changelog` is optional.
 
-第一次加的插件，把名字换成 `owner/repo`：`node scripts/add-release.mjs DuoWeiTree/some-orca-plugin v0.1.0`。
+For a plugin that is not listed yet, use `owner/repo` as the name: `node scripts/add-release.mjs DuoWeiTree/some-orca-plugin v0.1.0`.
 
-脚本从公开仓库克隆那个标签，用 `orca plugin release-entry` 生成条目，放到最前面，再跑 `orca plugin validate`；全过了才写回目录。需要 Node 22 以上、Git 和 Orca。它会拒绝：
+The script clones the tag from the public repository, generates the entry with `orca plugin release-entry`, puts it first, and runs `orca plugin validate`. It changes the catalog only if everything passes. It needs Node 22.2 or later, Git and Orca. Its messages are in Chinese.
 
-- 标签和清单版本不一致，或公开仓库里没有这个标签；
-- 列出过的版本，标签被移动了；
-- 版本不比目录里最新的高；
-- 插件换了仓库。
+It refuses when:
 
-已经列出的条目不要手工改，也不要删。要撤回有问题的版本，就发一个更高的版本。
+- the tag and the manifest version differ, or the public repository has no such tag;
+- the tag of a listed version has moved;
+- the version is not higher than the newest one listed;
+- the plugin has moved to another repository;
+- an image named in the manifest is missing or breaks the limits below.
 
-## 只有 `orca-catalog.json`，没有旧格式
+Do not edit or delete listed entries by hand. To withdraw a bad version, release a higher one.
 
-旧格式 `orca-marketplace.json` 只给 1.4.245 以前的 Orca 看。这里的插件最低要求是 1.4.291 和 1.4.323，那些旧 Orca 本来就装不了，所以不放。
+### Images
+
+If the plugin's `orca-plugin.json` has `icon`, `cover` or `screenshots`, the script copies those files to `assets/<plugin id>/`, names them by content hash, and fills in `images` in the entry. A plugin without images can still be listed.
+
+| Image | Formats | Size |
+|---|---|---|
+| `icon` | PNG, WebP | square, at least 128×128, at most 256 KB |
+| `cover` | PNG, JPEG, WebP | at least 800×500 (1600×1000 recommended), at most 1024 KB |
+| `screenshots`, up to 6 | PNG, JPEG, WebP | at least 1280×800, at most 1536 KB each |
+
+Images must not be animated, no side may exceed 4096 pixels, and one plugin's images may total at most 8 MB. `cover` and each screenshot need `alt` text. The files are copied as they are, so remove private metadata before you tag.

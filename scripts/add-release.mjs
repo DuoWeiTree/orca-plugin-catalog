@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // 往 orca-catalog.json 里加一个新版本。用法见 README。
-// 条目由 `orca plugin release-entry` 从标签的干净克隆里生成；校验过了才写回目录，中途失败时目录原样不动。
+// 条目由 `orca plugin release-entry` 从标签的干净克隆里生成，清单写的图一起存进 assets/；校验过了才写回，中途失败时目录原样不动。
 import { execFile } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -52,6 +53,36 @@ async function call(command, args, { timeout, prefix, env }) {
 // 不带登录信息去取：取得到才说明员工电脑也取得到
 const git = (...args) => call('git', ['-c', 'credential.helper=', ...args], { timeout: GIT_TIMEOUT, prefix: 'GIT', env: { GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C' } })
 const orca = (...args) => call(ORCA, ['plugin', ...args], { timeout: ORCA_TIMEOUT, prefix: 'ORCA' })
+
+/** 生成条目。图片的规则由 Orca 检查；它拒绝时，写清是哪张、为什么。 */
+async function releaseEntry(dir) {
+  try {
+    return JSON.parse(await orca('release-entry', dir, '--json')).result.entry
+  } catch (e) {
+    let errors = []
+    try { errors = [...new Set(JSON.parse(e.cause.stdout).error.data.errors)] } catch { throw e } // 不是「清单不合格」，原样报
+    if (!errors.some((x) => /^(icon|cover|screenshots?)\b/.test(x))) throw e
+    throw new Refused('BAD_IMAGE', `图片不合规：\n${errors.map((x) => `- ${x.replace(/ENOENT: .*/, '标签里没有这个文件')}`).join('\n')}`, { cause: e })
+  }
+}
+
+const listImages = (images = {}) => [images.icon, images.cover, ...(images.screenshots ?? [])].filter(Boolean)
+const extension = (bytes) => (bytes[0] === 0x89 ? 'png' : bytes[0] === 0xff ? 'jpg' : 'webp') // Orca 已经确认只会是这三种
+/** 把条目里的图从插件克隆存到 root/assets/<id>/，文件名是内容哈希的前 16 位；条目里的路径改成目录仓库里的。 */
+function storeImages(release, manifest, id, from, root) {
+  const images = listImages(release.images)
+  const declared = listImages(manifest).length
+  if (images.length !== declared) throw new Refused('IMAGE_DROPPED', `清单写了 ${declared} 张图，Orca 生成的条目里只有 ${images.length} 张：${images.map((i) => i.path).join('、') || '一张都没有'}`)
+  for (const image of images) {
+    const bytes = fs.readFileSync(path.join(from, image.path))
+    const sha256 = createHash('sha256').update(bytes).digest('hex')
+    if (sha256 !== image.sha256) throw new Refused('IMAGE_MISMATCH', `${image.path} 的内容和条目对不上：条目是 ${image.sha256}，文件是 ${sha256}`)
+    image.path = `assets/${id}/${sha256.slice(0, 16)}.${extension(bytes)}`
+    fs.mkdirSync(path.dirname(path.join(root, image.path)), { recursive: true })
+    fs.writeFileSync(path.join(root, image.path), bytes)
+  }
+  return images.map((i) => i.path)
+}
 
 const numbers = (version) => version.split('.').map(Number)
 const newer = (a, b) => { const [x, y] = [numbers(a), numbers(b)]; const i = x.findIndex((n, k) => n !== y[k]); return i >= 0 && x[i] > y[i] }
@@ -117,7 +148,7 @@ async function main() {
       return m
     })
     const release = await step('生成条目', async () => {
-      const { entry } = JSON.parse(await orca('release-entry', dir, '--json')).result
+      const entry = await releaseEntry(dir)
       if (entry.version !== version || entry.commit !== tags.get(tag)) throw new Refused('ENTRY_MISMATCH', `条目是 ${entry.version} ${entry.commit}，标签是 ${version} ${tags.get(tag)}`)
       return values.changelog ? { ...entry, changelog: values.changelog } : entry
     })
@@ -139,15 +170,30 @@ async function main() {
     })
     if (!added) return console.log(`${id} ${version} 已经在目录里，内容一致，没有改动｜共 ${Date.now() - began} 毫秒`)
 
-    const next = path.join(tmp, 'orca-catalog.json') // 校验认这个文件名
+    const root = path.dirname(file)
+    const staged = path.join(tmp, 'catalog') // 在这里拼好、校验过，再搬回去
+    fs.mkdirSync(staged)
+    if (fs.existsSync(path.join(root, 'assets'))) fs.cpSync(path.join(root, 'assets'), path.join(staged, 'assets'), { recursive: true })
+    const images = await step('取图', () => storeImages(release, manifest, id, dir, staged))
+    const next = path.join(staged, 'orca-catalog.json') // 校验认这个文件名
     fs.writeFileSync(next, `${JSON.stringify({ $schema: SCHEMA, ...catalog }, null, 2)}\n`)
     await step('orca plugin validate', () => orca('validate', next))
     await step('写回目录', () => {
       if (fs.readFileSync(file, 'utf8') !== before) throw new Refused('CATALOG_CHANGED', '目录在操作途中被改过，没有写回，请再跑一次')
-      fs.copyFileSync(next, `${file}.new`)
-      fs.renameSync(`${file}.new`, file)
+      const fresh = [...new Set(images)].filter((i) => !fs.existsSync(path.join(root, i)))
+      try {
+        for (const i of fresh) {
+          fs.mkdirSync(path.dirname(path.join(root, i)), { recursive: true })
+          fs.copyFileSync(path.join(staged, i), path.join(root, i))
+        }
+        fs.copyFileSync(next, `${file}.new`)
+        fs.renameSync(`${file}.new`, file)
+      } catch (e) {
+        for (const f of [...fresh.map((i) => path.join(root, i)), `${file}.new`]) fs.rmSync(f, { force: true })
+        throw e
+      }
     })
-    console.log(`加好了：${id} ${last ? `${last.version} → ` : ''}${version}（${release.commit}）｜共 ${Date.now() - began} 毫秒`)
+    console.log(`加好了：${id} ${last ? `${last.version} → ` : ''}${version}（${release.commit}），${images.length ? `${images.length} 张图` : '清单没写图'}｜共 ${Date.now() - began} 毫秒`)
     const more = last ? (release.capabilities ?? []).filter((c) => !(last.capabilities ?? []).includes(c)) : []
     if (more.length || (last && release.execution !== last.execution)) console.log(`注意：这一版要更多权限（${[...more, ...(release.execution !== last.execution ? [`${last.execution} → ${release.execution}`] : [])].join('、')}），不会自动装，要每个人自己批准`)
   } finally {
