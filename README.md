@@ -8,6 +8,7 @@ DuoWeiTree 自己的 [Orca](https://github.com/stablyai/orca) 插件目录。从
 |---|---|---|
 | 共享空间 | `duoweitree.shared-space` | [shared-space-orca-plugin](https://github.com/DuoWeiTree/shared-space-orca-plugin) |
 | 钉钉 | `duoweitree.dingtalk` | [dingtalk-orca-plugin](https://github.com/DuoWeiTree/dingtalk-orca-plugin) |
+| 邮件 | `duoweitree.mail` | [mail-orca-plugin](https://github.com/DuoWeiTree/mail-orca-plugin) |
 
 ## 使用
 
