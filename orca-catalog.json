@@ -46,6 +46,35 @@
       "description": "把钉钉机器人收到的消息交给 Orca bot，再把回答发回钉钉。",
       "releases": [
         {
+          "version": "0.4.2",
+          "commit": "201cd90b2c1b64887b7923da67b3ed3129677514",
+          "contentHash": "53d4c4af8e7af6e2cca69913ea3095030dcb417e08a325bc508a834939d98308",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.323",
+          "name": "钉钉",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "钉钉"
+            },
+            {
+              "kind": "commands",
+              "name": "钉钉：打开面板"
+            },
+            {
+              "kind": "commands",
+              "name": "钉钉：重新检查设置"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "钉钉：正在检查"
+            }
+          ],
+          "capabilities": [
+            "secrets:own"
+          ]
+        },
+        {
           "version": "0.4.1",
           "commit": "6fc2287edc991c3c36111942eff34b3f499c4241",
           "contentHash": "38e017d2cc530e435cb4a6f038da09b7029872e92d700783fdf2af8096cd4549",
