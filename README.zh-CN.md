@@ -14,7 +14,7 @@ DuoWeiTree 自己的 [Orca](https://github.com/stablyai/orca) 插件目录。从
 
 ```sh
 orca plugin catalog add DuoWeiTree/orca-plugin-catalog   # Linux 上命令叫 orca-ide
-orca plugin install duoweitree.shared-space
+orca plugin install duoweitree.shared-space --catalog https://github.com/DuoWeiTree/orca-plugin-catalog
 ```
 
 每条命令第一次跑都会停下来，列出要批准什么，并给出带 `--approve` 的完整命令。看过没问题，再照着跑一遍。

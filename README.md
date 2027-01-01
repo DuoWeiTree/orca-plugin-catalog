@@ -14,7 +14,7 @@ DuoWeiTree's own plugin catalog for [Orca](https://github.com/stablyai/orca). Pl
 
 ```sh
 orca plugin catalog add DuoWeiTree/orca-plugin-catalog   # the command is orca-ide on Linux
-orca plugin install duoweitree.shared-space
+orca plugin install duoweitree.shared-space --catalog https://github.com/DuoWeiTree/orca-plugin-catalog
 ```
 
 The first run of each command stops, lists what you are approving, and prints the full command with `--approve`. Read the list, then run that command.
