@@ -11,8 +11,76 @@
         "url": "https://github.com/DuoWeiTree/shared-space-orca-plugin.git",
         "ref": "main"
       },
-      "description": "在 Orca 里浏览、上传、下载团队共用的文件，支持 RustFS、Amazon S3、Cloudflare R2 等兼容 S3 的存储。Browse, upload and download your team's files in Orca, on S3-compatible storage such as RustFS, Amazon S3 and Cloudflare R2.",
+      "description": "团队文件，拖进 Orca 就共享。Your team's files in Orca's sidebar: drag to upload, click to download, ready for your AI agents. Runs on your own S3 storage.",
       "releases": [
+        {
+          "version": "0.3.1",
+          "commit": "5572dc558f1b87f90fc265b7764ca14a3d00c170",
+          "contentHash": "97d721f7ab0a756d86663ecb4b6cafbe4bc8fc4ba306eb72ce3051b805f7041e",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.291",
+          "name": "共享空间 Shared Space",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "共享空间 Shared Space"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "status"
+            }
+          ],
+          "capabilities": [
+            "secrets:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/duoweitree.shared-space/011160c6a0a8fb2f.webp",
+              "alt": "共享空间 Shared Space",
+              "sha256": "011160c6a0a8fb2ff2ef25b7572d008e02f7ec163a2539301976877596b14a82",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "assets/duoweitree.shared-space/ce72af479911bc93.webp",
+              "alt": "Shared Space: S3-compatible storage in Orca, with a file being dragged onto the panel to upload",
+              "sha256": "ce72af479911bc93e7be68af725e91b8b53167a7fe86fa5237a8663946be6a5f",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/duoweitree.shared-space/9ed018f5c79d4296.webp",
+                "alt": "Dragging a file onto the Shared Space panel, which shows the folder it will be uploaded to",
+                "sha256": "9ed018f5c79d4296a13be0727f2579c788813d4a14d94c4b3f7debfad2f8a7a0",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.shared-space/c825385326d1643a.webp",
+                "alt": "The connection page with fields for the S3 endpoint, bucket, access key and secret key",
+                "sha256": "c825385326d1643a60b45193ff2238529269b2ec29771fd14994a130015c0c24",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.shared-space/f9c7c58db3a0d45c.webp",
+                "alt": "An agent skill listing, uploading and downloading files in a terminal, next to the settings that show where the skill is installed",
+                "sha256": "f9c7c58db3a0d45cef1e89ef5a3312f1546f5145037e6779c89993cf70f6a451",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.shared-space/96056dc0d8efe182.webp",
+                "alt": "The file list with the transfer queue open below it, showing finished uploads and downloads",
+                "sha256": "96056dc0d8efe1828291a5754f1cb54d3a90be063b25adedc5ad3ac373cc55cb",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "changelog": "介绍重新写过，功能没有变。"
+        },
         {
           "version": "0.3.0",
           "commit": "a7fe564df1bb184b224ab9a314448c9463ff4e02",
