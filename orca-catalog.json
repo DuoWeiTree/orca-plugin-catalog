@@ -14,6 +14,74 @@
       "description": "在 Orca 里浏览、上传、下载团队共用的文件，支持 RustFS、Amazon S3、Cloudflare R2 等兼容 S3 的存储。Browse, upload and download your team's files in Orca, on S3-compatible storage such as RustFS, Amazon S3 and Cloudflare R2.",
       "releases": [
         {
+          "version": "0.3.0",
+          "commit": "a7fe564df1bb184b224ab9a314448c9463ff4e02",
+          "contentHash": "df05d7fd35ff166037c19bda25fe2885f804c4583b318e92d7c47b9a3c5154ba",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.291",
+          "name": "共享空间 Shared Space",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "共享空间 Shared Space"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "status"
+            }
+          ],
+          "capabilities": [
+            "secrets:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/duoweitree.shared-space/011160c6a0a8fb2f.webp",
+              "alt": "共享空间 Shared Space",
+              "sha256": "011160c6a0a8fb2ff2ef25b7572d008e02f7ec163a2539301976877596b14a82",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "assets/duoweitree.shared-space/ce72af479911bc93.webp",
+              "alt": "Shared Space: S3-compatible storage in Orca, with a file being dragged onto the panel to upload",
+              "sha256": "ce72af479911bc93e7be68af725e91b8b53167a7fe86fa5237a8663946be6a5f",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/duoweitree.shared-space/9ed018f5c79d4296.webp",
+                "alt": "Dragging a file onto the Shared Space panel, which shows the folder it will be uploaded to",
+                "sha256": "9ed018f5c79d4296a13be0727f2579c788813d4a14d94c4b3f7debfad2f8a7a0",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.shared-space/c825385326d1643a.webp",
+                "alt": "The connection page with fields for the S3 endpoint, bucket, access key and secret key",
+                "sha256": "c825385326d1643a60b45193ff2238529269b2ec29771fd14994a130015c0c24",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.shared-space/f9c7c58db3a0d45c.webp",
+                "alt": "An agent skill listing, uploading and downloading files in a terminal, next to the settings that show where the skill is installed",
+                "sha256": "f9c7c58db3a0d45cef1e89ef5a3312f1546f5145037e6779c89993cf70f6a451",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.shared-space/96056dc0d8efe182.webp",
+                "alt": "The file list with the transfer queue open below it, showing finished uploads and downloads",
+                "sha256": "96056dc0d8efe1828291a5754f1cb54d3a90be063b25adedc5ad3ac373cc55cb",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "changelog": "界面支持中文和英文，默认跟随 Orca 的语言，可在连接设置里的「语言 / Language」切换。"
+        },
+        {
           "version": "0.2.3",
           "commit": "e05948b7568837674b55d1395e3d6cd9c0bca4a6",
           "contentHash": "7dced44f7ac2f948fb2d982efa1d4759af8dcb65c9cc74b05d78f00368e757ac",
@@ -113,6 +181,82 @@
       },
       "description": "让本机的 Orca bot 接上钉钉：机器人代答，个人事件提醒。非官方社区插件，与钉钉无隶属关系、未获其认可。 / Connects your Orca bots to DingTalk: robot replies and personal event alerts. Unofficial community plugin, not affiliated with or endorsed by DingTalk.",
       "releases": [
+        {
+          "version": "0.6.0",
+          "commit": "35a5faf36009888ee7d2d707be7b7606684516eb",
+          "contentHash": "64b9fe468df16c29e8dd9741a03b4dbb94733a22c684f70a3e66c2527fb96040",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.323",
+          "name": "钉钉 DingTalk（非官方 Unofficial）",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "钉钉 DingTalk"
+            },
+            {
+              "kind": "commands",
+              "name": "钉钉：打开面板 / DingTalk: Open panel"
+            },
+            {
+              "kind": "commands",
+              "name": "钉钉：重新检查设置 / DingTalk: Recheck settings"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "钉钉 DingTalk"
+            }
+          ],
+          "capabilities": [
+            "secrets:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/duoweitree.dingtalk/802b1680d91dab12.webp",
+              "alt": "钉钉 DingTalk（非官方 Unofficial）",
+              "sha256": "802b1680d91dab120c6b99d3d2edb4413dedcf903a79f3b51877112a3e0f0441",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "assets/duoweitree.dingtalk/123fa3310cca4cff.webp",
+              "alt": "DingTalk (Unofficial) for Orca: the plugin panel with the Silent, Copilot and Autopilot modes",
+              "sha256": "123fa3310cca4cffe39ec380085db445836b3f7e2cf3c27241c089d89e7e2647",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/duoweitree.dingtalk/2c8bf2884b3fa264.webp",
+                "alt": "Copilot mode: the bot reports new DingTalk messages in an Orca chat. The panel menu offers Silent, Copilot and Autopilot",
+                "sha256": "2c8bf2884b3fa264a4c2bfa713c54e6364e994ca7f16362df65731f70a6ea34b",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.dingtalk/abe535f11d3aa694.webp",
+                "alt": "Two DingTalk companies signed in at the same time, each with its own reminder switch",
+                "sha256": "abe535f11d3aa694852432e305fab39a84daac4e7cadd3821dd7c6dfa70b8175",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.dingtalk/9817f14ba823324a.webp",
+                "alt": "A switch for each kind of personal event: messages, mail, calendar, approvals, to-dos and meetings",
+                "sha256": "9817f14ba823324a236de6151f65c2e31d419938bd1faa7aa88895dcf469d311",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.dingtalk/365326a3225f146f.webp",
+                "alt": "Scan a QR code with DingTalk on your phone to choose or create a robot for a bot",
+                "sha256": "365326a3225f146f0d6ef07737fd7c0fe3a6d3ee4a137be0d796f1c8248a1894",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "changelog": "界面支持中文和英文，默认跟随 Orca 的语言，可在「更多设置」→「其他设置」→「语言 / Language」切换。"
+        },
         {
           "version": "0.5.0",
           "commit": "21aaa92a787ef06b583e0dbf3ae81f43cea3adbb",
@@ -258,6 +402,78 @@
       },
       "description": "在 Orca 里收信、看信、回信。会连接你填的邮箱服务器（IMAP 和 SMTP）；AI 只能看信和写草稿，发信要你自己点。 Receive, read and answer email in Orca. It connects to the mail servers you enter (IMAP and SMTP); AI can only read mail and write drafts, and you press Send yourself.",
       "releases": [
+        {
+          "version": "0.2.0",
+          "commit": "b3729e8cf9ad728a75b62ee2a2c7ca17394c5c82",
+          "contentHash": "2a6c95032d9c570de611f1a25552e354ada7bc656054263bc8f553c40d8cb259",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.291",
+          "name": "邮件 Mail",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "邮件 Mail"
+            },
+            {
+              "kind": "commands",
+              "name": "邮件：打开面板 / Mail: Open panel"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "status"
+            }
+          ],
+          "capabilities": [
+            "secrets:own"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/duoweitree.mail/7f28a56864d8f9e0.webp",
+              "alt": "邮件 Mail",
+              "sha256": "7f28a56864d8f9e0ade2343e20257a79241aca9cf5cdb3995f2284536fd784d8",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "assets/duoweitree.mail/07e9f2f4fff1c746.webp",
+              "alt": "Mail (邮件): multiple inboxes, read like a chat, with the inbox and conversation views side by side",
+              "sha256": "07e9f2f4fff1c746be290b9e671ac7aa11ee21f538e195babc8dd58f1347ba1d",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/duoweitree.mail/9dd54d15c3aeb1f4.webp",
+                "alt": "Emails with one contact shown as a chat-style conversation, with a PDF attachment",
+                "sha256": "9dd54d15c3aeb1f49a2bf9ea53216789a8c86d70f6e1da4937c9fa43cdbd6f50",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.mail/bb8172f77a4401da.webp",
+                "alt": "Settings page with three connected mailboxes and the optional AI skill",
+                "sha256": "bb8172f77a4401da261b7f0fc17e2860d16ec13d03e1b58a1a1025daaba67aad",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.mail/08e1abc6b6799fa3.webp",
+                "alt": "Add-mailbox form with IMAP and SMTP servers and a successful connection test",
+                "sha256": "08e1abc6b6799fa3fe124fe24c984a8eebbef4506d6acb877a47a80139d833ed",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/duoweitree.mail/bac9b1928ecf7850.webp",
+                "alt": "A bot summarising two new emails beside the Mail panel, where its draft reply waits unsent",
+                "sha256": "bac9b1928ecf7850b0b8ca1bdaf5acc0d6367216469eedd70809fafe089f9527",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "changelog": "界面支持中文和英文，默认跟随 Orca 的语言，可在设置里的「语言 / Language」切换。"
+        },
         {
           "version": "0.1.4",
           "commit": "b4af667a9b62562b73c1f865a377c20e97b1ab56",
